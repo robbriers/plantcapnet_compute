@@ -23,12 +23,31 @@ def launch_process(cmd, copy_params=None):
 
     p.communicate()
 
-    if copy_params:
-        copy_model(
-            **copy_params,
+
+def launch_process(cmd, copy_params=None):
+    p = subprocess.Popen(
+        cmd,
+        stdout=sys.stdout,
+        stderr=sys.stderr,
+    )
+
+    # Wait for the training process to finish.
+    p.communicate()
+
+    # Report failed training jobs to Submitit.
+    if p.returncode != 0:
+        raise subprocess.CalledProcessError(
+            p.returncode,
+            cmd,
         )
 
-    return p
+    # Copy the trained model only after successful completion.
+    if copy_params:
+        copy_model(**copy_params)
+
+    # Return a serialisable value rather than the Popen object.
+    return p.returncode
+
 
 def copy_model(run_name, exp_name, mode, repetition=None):
     assert mode in ("cover", "zeroshot")
