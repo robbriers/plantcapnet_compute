@@ -21,18 +21,15 @@ def launch_process(cmd, copy_params=None):
         stderr=sys.stderr,
     )
 
-    p.communicate()
-
-
-def launch_process(cmd, copy_params=None):
-    p = subprocess.Popen(
-        cmd,
-        stdout=sys.stdout,
-        stderr=sys.stderr,
-    )
-
     # Wait for the training process to finish.
     p.communicate()
+
+    # adding this in
+    print("Listing slurm info out -----------------------------")
+    print("SLURM_JOB_ID:", os.environ.get("SLURM_JOB_ID"))
+    print("SLURM_JOB_GPUS:", os.environ.get("SLURM_JOB_GPUS"))
+    print("CUDA_VISIBLE_DEVICES:", os.environ.get("CUDA_VISIBLE_DEVICES"))
+    # --------------
 
     # Report failed training jobs to Submitit.
     if p.returncode != 0:
@@ -252,7 +249,12 @@ for epochs in model_epochs:
 
         exp_names.append(exp_name)
 
-
+        # adding this in
+        print("===== FINISHED INDIVIDUAL MODEL SUBMISSIONS =====")
+        print("Number of jobs:", len(jobs))
+        print("Job IDs:", [j.job_id for j in jobs if j is not None])
+        print("Experiment names:", exp_names)
+        # --------------------
 
 if args.use_ensemble:
     exp_name = f"{args.name}_ensemble"
