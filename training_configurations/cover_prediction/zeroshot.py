@@ -214,6 +214,16 @@ class ZeroShotCoverPredictionConfiguration(CoverPredictionConfiguration):
                     model_path = f"meta/model_links/{self.task_name}/{model_name}{self.meta_info_str}{meta_tag_suffix}.pth"
 
                     print("Loading model from", model_path)
+                    
+                    # adding diagnostics in
+                    print("===== **** CHECKPOINT LOAD DIAGNOSTICS **** =====")
+                    print("Working directory:", os.getcwd())
+                    print("Checkpoint path:", model_path)  # use the actual variable passed to torch.load
+                    print("Absolute path:", os.path.abspath(model_path))
+                    print("Exists:", os.path.exists(model_path))
+                    print("Is symlink:", os.path.islink(model_path))
+                    print("Resolved path:", os.path.realpath(model_path))
+                    # ------------------------------------------------------------------
 
                     models.append(
                         torch.load(
