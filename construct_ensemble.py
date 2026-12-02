@@ -15,6 +15,17 @@ def str2bool(s):
         raise ValueError("Invalid boolean value: " + s)
 
 def launch_process(cmd, copy_params=None):
+    print("===== ENSEMBLE JOB DIAGNOSTICS =====")
+    print("Current working directory:", os.getcwd())
+    print("Command:", cmd)
+
+    for f in [
+        "meta/model_links/zeroshot/heath_small2_modelconvnext_tiny_epochsNoneval_rep0.pth",
+        "meta/model_links/zeroshot/heath_small2_modelconvnext_base_epochsNoneval_rep0.pth",
+    ]:
+        print("Checking:", os.path.abspath(f))
+        print("Exists:", os.path.exists(f))
+
     p = subprocess.Popen(
         cmd,
         stdout=sys.stdout,
@@ -254,9 +265,15 @@ for epochs in model_epochs:
         print("Number of jobs:", len(jobs))
         print("Job IDs:", [j.job_id for j in jobs if j is not None])
         print("Experiment names:", exp_names)
+        print("===== ENSEMBLE CONFIGURATION =====")
+        print("use_ensemble:", args.use_ensemble)
+        print("zeroshot:", args.zeroshot)
+        print("ensemble_models:", args.ensemble_models)
+        print("n_ensemble_reps:", args.n_ensemble_reps)
         # --------------------
 
 if args.use_ensemble:
+    print("===== SUBMITTING FINAL ENSEMBLE JOB =====")
     exp_name = f"{args.name}_ensemble"
 
     if args.ensemble_epochs is not None:
