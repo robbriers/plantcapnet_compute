@@ -44,7 +44,7 @@ def train(*, model, n_epochs, observer, criterion, device, training_loader, vali
         gradient_clip_val (float, optional): The value for gradient clipping. Defaults to None.
         **kwargs: Additional keyword arguments to pass to the model.
     """
-    scaler = torch.amp.GradScaler(device=device.type)
+    scaler = torch.cuda.amp.GradScaler()
 
     validation_metrics = None
 
