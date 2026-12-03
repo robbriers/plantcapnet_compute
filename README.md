@@ -1,6 +1,8 @@
-# PlantCAPNet Backend
+# PlantCAPNet Backend: RB edited version
 
 The backend of the PlantCAPNet framework. It supports zeroshot training and training with custom cover data, which can be initiated using the `construct_ensemble.py` script.
+
+Three files edited to make it compatible with current codebase and versions of torchvision etc on ENUCC
 
 
 ## Data
